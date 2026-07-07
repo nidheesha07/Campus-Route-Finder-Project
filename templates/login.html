@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome - Campus Route Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>NMAMIT Nitte Campus Route Finder</h1>
+
+    <div class="card">
+        <h2>Welcome!</h2>
+        <p>Tell us a bit about you before you start.</p>
+
+        {% if error %}
+            <p class="error-text">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="/login">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="college">College</label>
+            <input type="text" id="college" name="college" value="NMAMIT Nitte" required>
+
+            <label for="year">Year of Study</label>
+            <select id="year" name="year" required>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+            </select>
+
+            <div class="button-row">
+                <button type="submit">Continue</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
